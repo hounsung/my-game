@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="theme-color" content="#07111d">
+		<title>ABSOLUTE ZERO — Thermal Survival</title>
+		<link rel="stylesheet" href="./style.css">
+	</head>
+	<body>
+		<main class="game-shell">
+			<header class="topbar">
+				<div class="brand">
+					<div class="brand-mark" aria-hidden="true">❄</div>
+					<div>
+						<p class="eyebrow">THERMAL SURVIVAL <span> / </span> SECTOR 01</p>
+						<h1>ABSOLUTE <span>ZERO</span></h1>
+					</div>
+				</div>
+				<div class="temperature-panel" aria-live="polite">
+					<div class="temperature-heading">
+						<span class="eyebrow">CORE TEMPERATURE</span>
+						<span class="temperature-limit">LIMIT <b id="temperature-limit">273 K</b></span>
+					</div>
+					<div class="temperature-reading">
+						<strong id="temperature">0</strong><span>K</span>
+						<div class="temperature-track" role="progressbar" aria-label="현재 온도" aria-valuemin="0" aria-valuemax="273" aria-valuenow="0">
+							<div id="temperature-fill" class="temperature-fill"></div>
+						</div>
+					</div>
+					<div class="experience-section">
+						<div class="experience-heading">
+							<span id="level-label">LV. 1</span>
+							<span id="experience-label">0 / 4 ENTROPY</span>
+						</div>
+						<div class="experience-track" role="progressbar" aria-label="엔트로피 경험치" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+							<div id="experience-fill" class="experience-fill"></div>
+						</div>
+					</div>
+				</div>
+			</header>
+
+			<section class="arena" aria-label="게임 화면">
+				<canvas id="game" width="960" height="600" tabindex="0" aria-label="WASD 키로 움직이고 마우스 클릭을 유지해 미사일을 발사하세요. 엔트로피 방출은 E 키를 누르세요."></canvas>
+				<div id="level-up" class="level-up" role="dialog" aria-modal="true" aria-labelledby="level-up-title" hidden>
+					<div class="level-up-card">
+						<span class="eyebrow">ENTROPY THRESHOLD REACHED</span>
+						<h2 id="level-up-title">냉각 시스템 강화</h2>
+						<p>새로운 능력 하나를 선택하세요.</p>
+						<div id="upgrade-choices" class="upgrade-choices"></div>
+					</div>
+				</div>
+				<div id="game-over" class="game-over" hidden>
+					<div class="game-over-card">
+						<span class="eyebrow">CRITICAL TEMPERATURE</span>
+						<h2>시스템 동결</h2>
+						<p>코어 온도가 한계점에 도달했습니다.</p>
+						<button id="restart" type="button">다시 시작 <span aria-hidden="true">↻</span></button>
+					</div>
+				</div>
+				<div class="arena-caption">
+					<span class="live-dot"></span> LIVE SIMULATION
+					<span id="enemy-count">HOSTILES 00</span>
+					<span id="threat-level">THREAT 01</span>
+					<span id="skill-status" class="skill-status">SKILLS LOCKED</span>
+				</div>
+			</section>
+
+			<footer class="controls">
+				<div class="control-hint">
+					<span class="key-group"><kbd>W</kbd><span class="key-column"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></span>
+					<span>이동하여 적을 피하고 마우스 클릭을 유지해 미사일을 발사하세요</span>
+					<span class="ability-hint"><kbd>E</kbd><span>엔트로피 방출 · 200K 이상</span></span>
+				</div>
+				<p class="warning"><span aria-hidden="true">◇</span> 적과 닿으면 온도가 상승합니다 · 적 처치 시 엔트로피 획득</p>
+			</footer>
+		</main>
+		<script src="./script.js" defer></script>
+	</body>
+</html>
